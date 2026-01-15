@@ -1,0 +1,52 @@
+plugins {
+	id 'java'
+	id 'application'
+}
+
+project.ext.lwjglVersion = "3.3.6"
+project.ext.steamworks4jVersion = "1.9.0"
+project.ext['steamworks4j-serverVersion'] = "1.9.0"
+project.ext['lwjgl3-awtVersion'] = "0.1.8"
+project.ext['joml-primitivesVersion'] = "1.10.0"
+project.ext.jomlVersion = "1.10.8"
+project.ext.lwjglNatives = "natives-windows"
+
+repositories {
+	mavenCentral()
+}
+
+// build.gradle (fragment)
+sourceSets {
+	main {
+		java {
+			// Exclude specified old files from LWJGL 2 approach:
+			exclude 'org/firstgame/engine/OldDisplayManager.java'
+			exclude 'org/firstgame/engine/OldLoader.java'
+			exclude 'org/firstgame/engine/OldRenderer.java'
+		}
+	}
+}
+
+dependencies {
+	implementation platform("org.lwjgl:lwjgl-bom:$lwjglVersion")
+
+	implementation "org.lwjgl:lwjgl"
+	implementation "org.lwjgl:lwjgl-assimp"
+	implementation "org.lwjgl:lwjgl-glfw"
+	implementation "org.lwjgl:lwjgl-nanovg"
+	implementation "org.lwjgl:lwjgl-openal"
+	implementation "org.lwjgl:lwjgl-opengl"
+	implementation "org.lwjgl:lwjgl-stb"
+	implementation "org.lwjgl:lwjgl::$lwjglNatives"
+	implementation "org.lwjgl:lwjgl-assimp::$lwjglNatives"
+	implementation "org.lwjgl:lwjgl-glfw::$lwjglNatives"
+	implementation "org.lwjgl:lwjgl-nanovg::$lwjglNatives"
+	implementation "org.lwjgl:lwjgl-openal::$lwjglNatives"
+	implementation "org.lwjgl:lwjgl-opengl::$lwjglNatives"
+	implementation "org.lwjgl:lwjgl-stb::$lwjglNatives"
+	implementation "com.code-disaster.steamworks4j:steamworks4j:${steamworks4jVersion}"
+	implementation "com.code-disaster.steamworks4j:steamworks4j-server:${project.ext['steamworks4j-serverVersion']}"
+	implementation "org.lwjglx:lwjgl3-awt:${project.ext['lwjgl3-awtVersion']}"
+	implementation "org.joml:joml-primitives:${project.ext['joml-primitivesVersion']}"
+	implementation "org.joml:joml:${jomlVersion}"
+}
