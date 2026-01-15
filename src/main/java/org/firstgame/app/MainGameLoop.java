@@ -16,16 +16,18 @@ public class MainGameLoop {
 
         float[] vertices = {
                 //left bottom triangle
-                -0.5f, 0.5f, 0f,
-                -0.5f, -0.5f, 0f,
-                0.5f, -0.5f, 0f,
-                //right top triangle
-                0.5f, -0.5f, 0f,
-                0.5f, 0.5f, 0f,
-                -0.5f, 0.5f, 0f
+                -0.5f, 0.5f, 0f, //V1
+                -0.5f, -0.5f, 0f, //V2
+                0.5f, -0.5f, 0f, //V3
+                0.5f, 0.5f, 0f, //V4
         };
 
-        RawModel model = loader.loadToVAO(vertices);
+        int[] indices = {
+                0,1,3, //Top left triangle
+                3,1,2 // Bottom right triangle
+        };
+
+        RawModel model = loader.loadToVAO(vertices, indices);
 
         while (!DisplayManager.isCloseRequested()) {
             renderer.prepare();
